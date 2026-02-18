@@ -1,7 +1,5 @@
 import type { ThemeOptions } from '@mui/material/styles'
-import { componentTokens } from './tokens.theme'
-
-const al = componentTokens.alert
+import { semanticTokens } from './tokens.theme'
 
 export const alertTheme: ThemeOptions['components'] = {
   MuiAlert: {
@@ -41,28 +39,28 @@ export const alertTheme: ThemeOptions['components'] = {
         },
       },
       standardSuccess: {
-        backgroundColor: al.success.background,
-        color: al.bodyText,
-        '& .MuiAlert-icon': { color: al.success.color },
-        '& .MuiAlertTitle-root': { color: al.success.color },
+        backgroundColor: semanticTokens.background.system.successLight,
+        color: semanticTokens.text.base.primary,
+        '& .MuiAlert-icon': { color: semanticTokens.text.system.success },
+        '& .MuiAlertTitle-root': { color: semanticTokens.text.system.success },
       },
       standardError: {
-        backgroundColor: al.error.background,
-        color: al.bodyText,
-        '& .MuiAlert-icon': { color: al.error.color },
-        '& .MuiAlertTitle-root': { color: al.error.color },
+        backgroundColor: semanticTokens.background.system.errorLight,
+        color: semanticTokens.text.base.primary,
+        '& .MuiAlert-icon': { color: semanticTokens.text.system.error },
+        '& .MuiAlertTitle-root': { color: semanticTokens.text.system.error },
       },
       standardWarning: {
-        backgroundColor: al.warning.background,
-        color: al.bodyText,
-        '& .MuiAlert-icon': { color: al.warning.color },
-        '& .MuiAlertTitle-root': { color: al.warning.color },
+        backgroundColor: semanticTokens.background.system.warningLight,
+        color: semanticTokens.text.base.primary,
+        '& .MuiAlert-icon': { color: semanticTokens.text.system.warning },
+        '& .MuiAlertTitle-root': { color: semanticTokens.text.system.warning },
       },
       standardInfo: {
-        backgroundColor: al.info.background,
-        color: al.bodyText,
-        '& .MuiAlert-icon': { color: al.info.color },
-        '& .MuiAlertTitle-root': { color: al.info.color },
+        backgroundColor: semanticTokens.background.system.infoLight,
+        color: semanticTokens.text.base.primary,
+        '& .MuiAlert-icon': { color: semanticTokens.text.system.info },
+        '& .MuiAlertTitle-root': { color: semanticTokens.text.system.info },
       },
     },
   },

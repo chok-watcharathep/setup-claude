@@ -74,7 +74,9 @@ Custom palette keys in `mui.d.ts`: `tertiary` · `brandPrimary` · `brandSeconda
 |------|--------|----------|
 | 1 — Primitive | `colors.ts` scale constants | Only in `src/theme/*.theme.ts` files |
 | 2 — Semantic | `tokens.text/background/fill/border.*` | General layout & typography |
-| 3 — Component | `tokens.components.button/input/tag.*` | Building that specific component |
+| 3 — Component | `tokens.components.button/input/tag.*` | **Only** when Figma defines explicit component-level tokens |
+
+**Critical rule:** Only add entries to `componentTokens` in `tokens.theme.ts` when Figma defines explicit component-level tokens (e.g. `button/solid/default-background` in `Component-Light.tokens.json`). If Figma has no component tokens for a given component, import `semanticTokens` directly in the `*.theme.ts` file — never invent component tokens.
 
 **Naming:** Figma kebab-case path → camelCase. E.g. `text/base/primary` → `tokens.text.base.primary`, `button/solid/default-background` → `tokens.components.button.solid.defaultBackground`
 

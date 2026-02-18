@@ -290,26 +290,6 @@ export const componentTokens = {
     },
   },
 
-  // Alert tokens — Figma uses semantic tier-2 tokens directly (no component-level aliases)
-  alert: {
-    bodyText: semanticTokens.text.base.primary,
-    success: {
-      background: semanticTokens.background.system.successLight,  // background/system/success-light
-      color:      semanticTokens.text.system.success,             // text/system/success
-    },
-    error: {
-      background: semanticTokens.background.system.errorLight,    // background/system/error-light
-      color:      semanticTokens.text.system.error,               // text/system/error
-    },
-    warning: {
-      background: semanticTokens.background.system.warningLight,  // background/system/warning-light
-      color:      semanticTokens.text.system.warning,             // text/system/warning
-    },
-    info: {
-      background: semanticTokens.background.system.infoLight,     // background/system/info-light
-      color:      semanticTokens.text.system.info,                // text/system/info
-    },
-  },
 } as const
 
 // ── Combined Token Object ─────────────────────────────────────────────────────
