@@ -114,6 +114,7 @@ Live reference at `src/app/(public)/design-system/` — use these pages to verif
 | `/design-system/typography` | All typography variants with specs and responsive sizes |
 | `/design-system/button` | All button variants × sizes × states (default/disabled) |
 | `/design-system/link` | Link styles across sizes and states |
+| `/design-system/text-field` | TextField states: Default · Focus · Error · Disabled × empty/filled |
 
 When adding a new theme component override, add a corresponding page here to showcase its states.
 
