@@ -175,6 +175,45 @@ Custom palette colors that are not in MUI's built-in types are declared in `src/
 
 Custom palette keys: `tertiary`, `brandPrimary`, `brandSecondary`, `brandTertiary`, `gray`, `brandCi`, `transparent`, `accent`, `tokens`.
 
+### Typography System
+
+Typography is defined in `src/theme/typography.theme.ts`, mirroring the HI Design System type scale.
+
+**Font family:** `"Noto Sans Thai", "Noto Sans", sans-serif`
+
+**Naming convention:** Figma variant path → camelCase MUI variant
+
+| Figma variant | MUI variant | Desktop | Mobile (< md) | Weight |
+| --- | --- | --- | --- | --- |
+| display/display-m-semibold | `displayM` *(custom)* | 56px / 70px | 40px / 50px | 600 |
+| display/display-s-semibold | `displayS` *(custom)* | 48px / 60px | — | 600 |
+| headline/h1-semibold | `h1` | 32px / 48px | 24px / 36px | 600 |
+| headline/h2-semibold | `h2` | 24px / 36px | — | 600 |
+| headline/h3-semibold | `h3` | 20px / 30px | — / 27px | 600 |
+| subtitle/subtitle-regular | `subtitle1` | 20px / 30px | 18px / 28px | 400 |
+| body/body-l-regular | `bodyL` *(custom)* | 18px / 27px | — | 400 |
+| body/body-l-semibold | `bodyLSemiBold` *(custom)* | 18px / 27px | — | 600 |
+| body/body-m-regular | `body1` | 16px / 24px | — | 400 |
+| body/body-m-semibold | `bodySemiBold` *(custom)* | 16px / 24px | — | 600 |
+| body/body-s-regular | `body2` | 14px / 21px | — | 400 |
+| body/body-s-semibold | `bodySSemiBold` *(custom)* | 14px / 21px | — | 600 |
+| caption/caption-regular | `caption` | 12px / 21px | — | 400 |
+| caption/caption-semibold | `captionSemiBold` *(custom)* | 12px / 21px | — | 600 |
+| button/button-l | `buttonL` *(custom)* | 18px / 27px | — | 600 |
+| button/button-m | `button` | 16px / 24px | — | 600 |
+| button/button-s | `buttonS` *(custom)* | 14px / 21px | — | 600 |
+
+**Usage:**
+
+```tsx
+<Typography variant="displayM">Hero heading</Typography>
+<Typography variant="h1">Page title</Typography>
+<Typography variant="bodySemiBold">Emphasized body text</Typography>
+<Typography variant="captionSemiBold">Badge label</Typography>
+```
+
+Custom variants require type augmentation — declared in `src/types/mui.d.ts`.
+
 ### Directory Structure
 
 ```
@@ -182,6 +221,7 @@ src/theme/
 ├── colors.ts                   # Raw color scale constants (single source of truth)
 ├── tokens.theme.ts             # Semantic tokens mirroring Figma variables
 ├── base.theme.ts               # baseTheme: palette (includes tokens), breakpoints, shape, spacing
+├── typography.theme.ts         # Typography scale mirroring Figma type system
 ├── alert.theme.ts
 ├── autocomplete.theme.ts
 ├── breadcrumbs.theme.ts
@@ -199,9 +239,10 @@ src/types/
 - Each component file handles **one MUI component** only — do not mix overrides
 - Always import color scales from `base.theme.ts` (re-exports from `colors.ts`), never hardcode hex values
 - Prefer `tokens.*` over raw palette shades in `.style.ts` files — mirrors Figma naming
-- `colors.ts` → `tokens.theme.ts` → `base.theme.ts` → `index.ts` (import order, no circular deps)
-- `base.theme.ts` creates `baseTheme`; `index.ts` extends it with components and `tertiary`
-- Custom palette colors not in MUI types **must** be declared in `src/types/mui.d.ts`
+- `colors.ts` → `tokens.theme.ts` → `base.theme.ts` → `typography.theme.ts` → `index.ts` (import order, no circular deps)
+- `base.theme.ts` creates `baseTheme`; `index.ts` extends it with typography, components, and `tertiary`
+- Custom palette colors and typography variants not in MUI types **must** be declared in `src/types/mui.d.ts`
+- Always use `variant="..."` on `<Typography>` — never override font size inline
 
 ### Accessing Theme Values in Client Code
 

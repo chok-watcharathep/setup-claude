@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { PaletteColor, PaletteColorOptions } from '@mui/material/styles'
 import type { SemanticTokens } from '../theme/tokens.theme'
 
@@ -70,6 +71,57 @@ interface TransparentPalette {
   white25: string
   white50: string
   white75: string
+}
+
+// ─── Custom Typography Variants ───────────────────────────────────────────────
+
+declare module '@mui/material/styles' {
+  interface TypographyVariants {
+    /** display/display-m-semibold — responsive: 56px → 40px */
+    displayM: CSSProperties
+    /** display/display-s-semibold — 48px */
+    displayS: CSSProperties
+    /** body/body-l-regular — 18px */
+    bodyL: CSSProperties
+    /** body/body-l-semibold — 18px */
+    bodyLSemiBold: CSSProperties
+    /** body/body-m-semibold — 16px (regular = body1) */
+    bodySemiBold: CSSProperties
+    /** body/body-s-semibold — 14px (regular = body2) */
+    bodySSemiBold: CSSProperties
+    /** caption/caption-semibold — 12px (regular = caption) */
+    captionSemiBold: CSSProperties
+    /** button/button-l — 18px */
+    buttonL: CSSProperties
+    /** button/button-s — 14px (medium = button) */
+    buttonS: CSSProperties
+  }
+
+  interface TypographyVariantsOptions {
+    displayM?: CSSProperties
+    displayS?: CSSProperties
+    bodyL?: CSSProperties
+    bodyLSemiBold?: CSSProperties
+    bodySemiBold?: CSSProperties
+    bodySSemiBold?: CSSProperties
+    captionSemiBold?: CSSProperties
+    buttonL?: CSSProperties
+    buttonS?: CSSProperties
+  }
+}
+
+declare module '@mui/material/Typography' {
+  interface TypographyPropsVariantOverrides {
+    displayM: true
+    displayS: true
+    bodyL: true
+    bodyLSemiBold: true
+    bodySemiBold: true
+    bodySSemiBold: true
+    captionSemiBold: true
+    buttonL: true
+    buttonS: true
+  }
 }
 
 // ─── MUI Module Augmentation ──────────────────────────────────────────────────

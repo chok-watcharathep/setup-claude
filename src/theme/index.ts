@@ -1,5 +1,6 @@
 import { createTheme } from '@mui/material/styles'
 import { baseTheme, brandTertiaryScale } from './base.theme'
+import { typographyTheme } from './typography.theme'
 import { alertTheme } from './alert.theme'
 import { autocompleteTheme } from './autocomplete.theme'
 import { breadcrumbsTheme } from './breadcrumbs.theme'
@@ -35,7 +36,23 @@ const theme = createTheme(baseTheme, {
       name: 'tertiary',
     }),
   },
+  typography: typographyTheme,
   components: {
+    MuiTypography: {
+      defaultProps: {
+        variantMapping: {
+          displayM: 'h1',
+          displayS: 'h2',
+          bodyL: 'p',
+          bodyLSemiBold: 'p',
+          bodySemiBold: 'p',
+          bodySSemiBold: 'p',
+          captionSemiBold: 'span',
+          buttonL: 'span',
+          buttonS: 'span',
+        },
+      },
+    },
     ...alertTheme,
     ...autocompleteTheme,
     ...breadcrumbsTheme,
