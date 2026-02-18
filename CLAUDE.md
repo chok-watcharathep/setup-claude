@@ -346,10 +346,38 @@ Each feature (e.g., `src/features/auth`, `src/features/product`) follows this st
 feature-name/
 ├── components/       # Feature-specific components
 ├── hooks/            # Custom React hooks (React Query)
-├── interfaces/       # TypeScript types (Request/Response)
+├── interfaces/       # TypeScript interfaces and types — zero runtime code
 ├── services/         # API calls (Axios)
-├── enums/            # Enumerations & Constants
+├── enums/            # TypeScript enum declarations only
+├── constants/        # Runtime export const values (arrays, objects, lookup tables)
 └── utils/            # Feature-specific utilities
+```
+
+### Folder responsibility — strict separation
+
+| Folder | What belongs | What does NOT belong |
+|---|---|---|
+| `interfaces/` | `interface`, `type` declarations | Any runtime value (`const`, `let`, `class`) |
+| `enums/` | `enum` declarations | `interface`, `type`, `const` |
+| `constants/` | `export const` runtime values | `interface`, `type`, `enum` |
+
+**Rule:** never mix type-only definitions with runtime values in the same file.
+
+❌ **Wrong** — mixing interface and const in enums:
+```ts
+// enums/index.ts
+export interface NavItem { label: string; href: string }  // ← belongs in interfaces/
+export const navItems: NavItem[] = [...]                   // ← belongs in constants/
+```
+
+✅ **Correct** — each folder owns its concern:
+```ts
+// interfaces/index.ts
+export interface NavItem { label: string; href: string }
+
+// constants/index.ts
+import type { NavItem } from '../interfaces'
+export const navItems: NavItem[] = [...]
 ```
 
 ## Naming Conventions
@@ -362,9 +390,12 @@ Since this is a single public website, we **DO NOT** use prefixes like `Employer
 | ------------------ | ----------------------------- | ------------------------ |
 | Hook               | `use{Operation}{Entity}`      | `useGetProductList`      |
 | Service            | `{operation}{Entity}`         | `getProductList`         |
+| Interface (model)  | `{Entity}`                    | `NavItem`, `NavGroup`    |
 | Request Interface  | `{Operation}{Entity}Request`  | `GetProductListRequest`  |
 | Response Interface | `{Operation}{Entity}Response` | `GetProductListResponse` |
-| Query Key Enum     | `{OPERATION}_{ENTITY}`        | `GET_PRODUCT_LIST`       |
+| TypeScript Enum    | `{Entity}QueryKey`            | `ProductQueryKey`        |
+| Enum member        | `{OPERATION}_{ENTITY}`        | `GET_PRODUCT_LIST`       |
+| Runtime constant   | camelCase                     | `navItems`, `navConfig`  |
 
 **Example:**
 
