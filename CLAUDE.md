@@ -53,43 +53,177 @@ src/
 ├── hooks/                  # Global application hooks (useLocale, useDebounce)
 ├── utils/                  # Global utilities (formatters, validators)
 ├── libs/                   # External library configs (axios, react-query)
-├── styles/                 # Theme configuration & global styles
-└── types/                  # Global TypeScript definitions
+├── theme/                  # MUI theme configuration (base tokens + component overrides)
+└── types/                  # Global TypeScript definitions (incl. MUI module augmentation)
 ```
 
 ## Theme Structure
 
-Theme files live in `src/styles/theme/`. Each MUI component has its own dedicated theme file. The `index.ts` barrel composes them all into one theme object.
+Theme files live in `src/theme/`. Each MUI component has its own dedicated theme file. `index.ts` composes them into one final theme.
 
 ### `base.theme.ts`
 
-The **base** file is the single source of truth for shared design tokens. Other theme files import from it.
+Exports `baseTheme = createTheme({...})` — the single source of truth for all design tokens and color scales. Also exports named color scale constants for use in component theme files.
 
 | Token         | Purpose                                     |
 | ------------- | ------------------------------------------- |
 | `palette`     | Colors (primary, secondary, error, etc.)    |
 | `breakpoints` | Responsive breakpoints (xs, sm, md, lg, xl) |
 | `shape`       | Border radius values                        |
-| `spacing`     | Base spacing unit                           |
+| `spacing`     | Base spacing unit (8px)                     |
+
+### Color System (from HI Design System)
+
+All colors are defined in `base.theme.ts` as exported constants:
+
+| Export                | Palette key       | Scale   | Description                       |
+| --------------------- | ----------------- | ------- | --------------------------------- |
+| `brandPrimaryScale`   | `brandPrimary`    | 100–900 | Purple — MUI `primary`            |
+| `brandSecondaryScale` | `brandSecondary`  | 100–900 | Cream — MUI `secondary`           |
+| `brandTertiaryScale`  | `brandTertiary`   | 100–900 | Teal — MUI custom `tertiary`      |
+| `grayScale`           | `gray`            | 100–900 | Neutral gray                      |
+| `systemGreenScale`    | —                 | 100–900 | MUI `success`                     |
+| `systemRedScale`      | —                 | 100–900 | MUI `error`                       |
+| `systemYellowScale`   | —                 | 100–900 | MUI `warning`                     |
+| `systemBlueScale`     | —                 | 100–900 | MUI `info`                        |
+| `brandCiColors`       | `brandCi`         | named   | CI brand named colors             |
+| `transparentColors`   | `transparent`     | named   | Black/white overlay transparencies |
+
+**MUI Semantic mapping:**
+
+| MUI key     | Scale main (500) | Hex       | Shades available         |
+| ----------- | ---------------- | --------- | ------------------------ |
+| `primary`   | brandPrimary     | `#945dff` | 100–900 on palette color |
+| `secondary` | brandSecondary   | `#f3f1ed` | 100–900 on palette color |
+| `tertiary`  | brandTertiary    | `#3c919e` | via `augmentColor`       |
+| `error`     | systemRed        | `#ef4444` | 100–900 on palette color |
+| `warning`   | systemYellow     | `#f59e0b` | 100–900 on palette color |
+| `info`      | systemBlue       | `#0ea5e9` | 100–900 on palette color |
+| `success`   | systemGreen      | `#10b981` | 100–900 on palette color |
+
+Usage: `theme.palette.primary[300]`, `theme.palette.error[700]`, etc.
+
+**Accent colors** (`theme.palette.accent.*`) — 50–900 scale for badges, tags, graphics:
+
+`red` · `orange` · `yellow` · `lime` · `green` · `teal` · `sky` · `blue` · `indigo` · `violet` · `purple` · `pink`
+
+Usage: `theme.palette.accent.teal[500]`, `theme.palette.accent.pink[200]`, etc.
+
+### Semantic Design Tokens
+
+`src/theme/tokens.theme.ts` exports `semanticTokens` — a structured object that mirrors the Figma variable names 1:1. Use these in `.style.ts` files instead of raw palette shades to stay in sync with the designer.
+
+**Naming convention:** Figma path → camelCase object access
+
+| Figma variable                  | Token access                                  |
+| ------------------------------- | --------------------------------------------- |
+| `text/base/primary`             | `tokens.text.base.primary`                    |
+| `background/system/error-light` | `tokens.background.system.errorLight`         |
+| `fill/accent/teal`              | `tokens.fill.accent.teal`                     |
+| `border/brand/primary-medium`   | `tokens.border.brand.primaryMedium`           |
+
+**Token structure:**
+
+```
+tokens
+├── text
+│   ├── base        (primary, secondary, tertiary, black, white)
+│   ├── brand       (primaryDark/Medium/Light, secondaryDark/Medium/Light, tertiaryDark/Medium/Light)
+│   ├── system      (error, warning, success, info)
+│   └── link        (primary, primaryHover)
+├── background
+│   ├── base        (white, grayLight, black)
+│   ├── system      (errorLight/Medium/Dark, warningLight/Medium/Dark, successLight/Medium/Dark, infoLight/Medium/Dark)
+│   ├── accent      (red, orange, yellow, lime, green, teal, sky, blue, indigo, violet, purple, pink)
+│   └── transparent (black10, black25, white10, white25)
+├── fill
+│   ├── brand       (primaryVeryLight/Light/Medium/Dark, secondaryLight/Medium/Dark, tertiaryLight/Medium/Dark)
+│   ├── overlay     (black, white)
+│   ├── base        (grayVeryLight, grayLight, grayMedium, black, white)
+│   └── accent      (red, orange, yellow, lime, green, teal, sky, blue, indigo, violet, purple, pink)
+└── border
+    ├── base        (grayLight, grayMedium)
+    ├── brand       (primaryLight/Medium/Dark, secondaryMedium, tertiaryMedium)
+    └── system      (errorMedium/Dark, warningMedium/Dark, successMedium/Dark, infoMedium/Dark)
+```
+
+**Usage in `.style.ts`:**
+
+```ts
+import { SxProps, Theme } from '@mui/material'
+
+const useStyles = () => {
+  const { palette: { tokens } } = useTheme()
+
+  return {
+    errorText: {
+      color: tokens.text.system.error,
+    } satisfies SxProps<Theme>,
+    card: {
+      backgroundColor: tokens.background.base.white,
+      borderColor: tokens.border.base.grayLight,
+    } satisfies SxProps<Theme>,
+  }
+}
+```
+
+Tokens are available on `theme.palette.tokens` and typed as `SemanticTokens` from `src/theme/tokens.theme.ts`.
+
+### MUI Type Augmentation
+
+Custom palette colors that are not in MUI's built-in types are declared in `src/types/mui.d.ts` using TypeScript module augmentation. This follows the official MUI pattern.
+
+Custom palette keys: `tertiary`, `brandPrimary`, `brandSecondary`, `brandTertiary`, `gray`, `brandCi`, `transparent`, `accent`, `tokens`.
 
 ### Directory Structure
 
 ```
 src/theme/
-├── base.theme.ts               # Shared tokens: palette, breakpoints, shape, spacing
+├── colors.ts                   # Raw color scale constants (single source of truth)
+├── tokens.theme.ts             # Semantic tokens mirroring Figma variables
+├── base.theme.ts               # baseTheme: palette (includes tokens), breakpoints, shape, spacing
 ├── alert.theme.ts
 ├── autocomplete.theme.ts
 ├── breadcrumbs.theme.ts
 ├── button.theme.ts
 ├── card.theme.ts
-└── index.ts                    # Composes all theme files into one theme
+└── index.ts                    # Extends baseTheme with components + tertiary augmentColor
+
+src/types/
+├── index.ts                    # Barrel export
+└── mui.d.ts                    # MUI palette module augmentation for custom colors
 ```
 
 ### Rules
 
-- Each file handles **one MUI component** only — do not mix component overrides across files
-- Always import shared tokens from `base.theme.ts`, never hardcode values
-- `index.ts` is the only file that calls `createTheme()` and merges everything together
+- Each component file handles **one MUI component** only — do not mix overrides
+- Always import color scales from `base.theme.ts` (re-exports from `colors.ts`), never hardcode hex values
+- Prefer `tokens.*` over raw palette shades in `.style.ts` files — mirrors Figma naming
+- `colors.ts` → `tokens.theme.ts` → `base.theme.ts` → `index.ts` (import order, no circular deps)
+- `base.theme.ts` creates `baseTheme`; `index.ts` extends it with components and `tertiary`
+- Custom palette colors not in MUI types **must** be declared in `src/types/mui.d.ts`
+
+### Accessing Theme Values in Client Code
+
+**ALWAYS** access theme values via `useTheme()`. Never import directly from files under `src/theme/`.
+
+```ts
+// ✅ Correct — consume theme through the hook
+import { useTheme } from '@mui/material/styles'
+
+const useStyles = () => {
+  const { palette: { tokens } } = useTheme()
+  return {
+    root: { color: tokens.text.base.primary } satisfies SxProps<Theme>,
+  }
+}
+
+// ❌ Wrong — importing raw values from theme files
+import { brandPrimaryScale } from '@/theme/colors'
+import { semanticTokens } from '@/theme/tokens.theme'
+```
+
+Files under `src/theme/` are **server-side configuration only**. They are composed once at startup by MUI's `ThemeProvider`. Client components receive the resolved theme object exclusively through `useTheme()`.
 
 ---
 

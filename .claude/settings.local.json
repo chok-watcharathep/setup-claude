@@ -7,7 +7,11 @@
       "Bash(pnpm add:*)",
       "Bash(pnpm type-check:*)",
       "Bash(claude mcp list:*)",
-      "Bash(CLAUDECODE= claude mcp list:*)"
+      "Bash(CLAUDECODE= claude mcp list:*)",
+      "mcp__figma__get_design_context",
+      "mcp__figma__get_variable_defs",
+      "mcp__figma__get_screenshot",
+      "mcp__figma__get_metadata"
     ]
   }
 }

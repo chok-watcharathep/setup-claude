@@ -1,5 +1,5 @@
 import { createTheme } from '@mui/material/styles'
-import { palette, breakpoints, shape, spacing } from './base.theme'
+import { baseTheme, brandTertiaryScale } from './base.theme'
 import { alertTheme } from './alert.theme'
 import { autocompleteTheme } from './autocomplete.theme'
 import { breadcrumbsTheme } from './breadcrumbs.theme'
@@ -24,11 +24,17 @@ import { tabsTheme } from './tabs.theme'
 import { textFieldTheme } from './text-field.theme'
 import { tooltipTheme } from './tooltip.theme'
 
-const theme = createTheme({
-  palette,
-  breakpoints,
-  shape,
-  spacing,
+const theme = createTheme(baseTheme, {
+  palette: {
+    tertiary: baseTheme.palette.augmentColor({
+      color: {
+        main: brandTertiaryScale[500],
+        light: brandTertiaryScale[300],
+        dark: brandTertiaryScale[700],
+      },
+      name: 'tertiary',
+    }),
+  },
   components: {
     ...alertTheme,
     ...autocompleteTheme,
