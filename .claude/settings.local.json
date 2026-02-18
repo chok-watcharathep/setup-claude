@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm create:*)",
+      "Bash(pnpm info:*)",
+      "Bash(python3:*)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm type-check:*)",
+      "Bash(claude mcp list:*)",
+      "Bash(CLAUDECODE= claude mcp list:*)"
+    ]
+  }
+}
