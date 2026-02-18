@@ -88,7 +88,13 @@ export default function ButtonPage() {
       <Section title="Outlined">
         <SizeRow variant="outlined" color="primary" label="Primary" />
         <Divider sx={{ my: 3 }} />
-        <SizeRow variant="outlined" color="error" label='Danger  (color="error")' />
+        <SizeRow variant="outlined" color="error" label='Danger (color="error")' />
+      </Section>
+
+      <Section title="Ghost">
+        <SizeRow variant="ghost" color="primary" label="Primary" />
+        <Divider sx={{ my: 3 }} />
+        <SizeRow variant="ghost" color="error" label='Danger (color="error")' />
       </Section>
     </Box>
   )

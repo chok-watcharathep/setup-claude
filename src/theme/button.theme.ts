@@ -6,13 +6,16 @@ import { brandPrimaryScale, systemRedScale } from './base.theme'
 // Figma nodes:
 //   Contained — https://www.figma.com/design/FMMcAq069dN19ohkPAloGY?node-id=385-599
 //   Outlined  — https://www.figma.com/design/FMMcAq069dN19ohkPAloGY?node-id=2952-2714
+//   Ghost     — https://www.figma.com/design/FMMcAq069dN19ohkPAloGY?node-id=3831-3493
 //
 // Size → height mapping (Figma):
 //   small  → 36px   button (16px / 24px lh)
 //   medium → 48px   buttonL (18px / 27px lh)
 //   large  → 56px   buttonL (18px / 27px lh)
 //
-// Outlined padding is 1px less on each side (vertical) to compensate for border.
+// Padding notes:
+//   Contained/Outlined: px=16px  Ghost: px=12px (narrower by design)
+//   Outlined padding is 1px less on each side (vertical) to compensate for border.
 
 export const buttonTheme: ThemeOptions['components'] = {
   MuiButton: {
@@ -155,5 +158,66 @@ export const buttonTheme: ThemeOptions['components'] = {
         },
       },
     },
+
+    // ── Ghost: custom variant ──────────────────────────────────────────────────
+    // No background or border at rest. Transparent until hovered.
+    // px=12px (narrower than contained/outlined 16px — per Figma spec).
+    variants: [
+      // ── Ghost · primary ─────────────────────────────────────────────────────
+      // Default: transparent  Text: primary[800]
+      // Hover bg: primary[100]  Disabled: opacity 0.4
+      {
+        props: { variant: 'ghost', color: 'primary' } as const,
+        style: {
+          backgroundColor: 'transparent',
+          color: brandPrimaryScale[800],
+          '&:hover': { backgroundColor: brandPrimaryScale[100] },
+          '&:active': { backgroundColor: brandPrimaryScale[200] },
+          '&:focus-visible': {
+            outline: `2px solid ${brandPrimaryScale[300]}`,
+            outlineOffset: 2,
+          },
+          '&.Mui-disabled': {
+            backgroundColor: 'transparent',
+            color: brandPrimaryScale[800],
+            opacity: 0.4,
+          },
+        },
+      },
+      // ── Ghost · error (isDanger) ─────────────────────────────────────────────
+      // Default: transparent  Text: error[700]
+      // Hover bg: error[100]  Disabled: opacity 0.4
+      {
+        props: { variant: 'ghost', color: 'error' } as const,
+        style: {
+          backgroundColor: 'transparent',
+          color: systemRedScale[700],
+          '&:hover': { backgroundColor: systemRedScale[100] },
+          '&:active': { backgroundColor: systemRedScale[200] },
+          '&:focus-visible': {
+            outline: `2px solid ${systemRedScale[300]}`,
+            outlineOffset: 2,
+          },
+          '&.Mui-disabled': {
+            backgroundColor: 'transparent',
+            color: systemRedScale[700],
+            opacity: 0.4,
+          },
+        },
+      },
+      // ── Ghost · size padding (px=12px across all sizes) ──────────────────────
+      {
+        props: { variant: 'ghost', size: 'small' } as const,
+        style: { padding: '6px 12px' },
+      },
+      {
+        props: { variant: 'ghost', size: 'medium' } as const,
+        style: { padding: '10.5px 12px' },
+      },
+      {
+        props: { variant: 'ghost', size: 'large' } as const,
+        style: { padding: '14.5px 12px' },
+      },
+    ],
   },
 }
