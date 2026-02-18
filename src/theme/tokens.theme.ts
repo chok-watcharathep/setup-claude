@@ -28,14 +28,14 @@ export const semanticTokens = {
 
   text: {
     base: {
-      primary: '#000000',
+      primary: grayScale[900],
       secondary: grayScale[500],
       tertiary: grayScale[400],
       black: '#000000',
       white: '#ffffff',
     },
     brand: {
-      primaryDark: brandPrimaryScale[700],
+      primaryDark: brandPrimaryScale[800],
       primaryMedium: brandPrimaryScale[600],
       primaryLight: brandPrimaryScale[300],
       secondaryDark: brandSecondaryScale[700],
@@ -52,18 +52,24 @@ export const semanticTokens = {
       info: systemBlueScale[700],
     },
     link: {
-      primary: brandPrimaryScale[600],
-      primaryHover: brandPrimaryScale[400],
+      primary: brandPrimaryScale[800],
+      primaryHover: brandPrimaryScale[600],
     },
   },
 
   // ── background ──────────────────────────────────────────────────────────────
 
   background: {
+    brand: {
+      primaryLight: brandPrimaryScale[50],
+      primaryLight2: brandPrimaryScale[100],
+      primaryMedium: brandPrimaryScale[500],
+      primaryDark: brandPrimaryScale[800],
+    },
     base: {
       white: '#ffffff',
       grayLight: grayScale[100],
-      black: '#000000',
+      grayDark: grayScale[800],
     },
     system: {
       errorLight: systemRedScale[100],
@@ -107,10 +113,10 @@ export const semanticTokens = {
 
   fill: {
     brand: {
-      primaryVeryLight: brandPrimaryScale[100],
+      primaryVeryLight: brandPrimaryScale[50],
       primaryLight: brandPrimaryScale[200],
       primaryMedium: brandPrimaryScale[400],
-      primaryDark: brandPrimaryScale[700],
+      primaryDark: brandPrimaryScale[800],
       secondaryLight: brandSecondaryScale[200],
       secondaryMedium: brandSecondaryScale[400],
       secondaryDark: brandSecondaryScale[700],
@@ -126,7 +132,8 @@ export const semanticTokens = {
       grayVeryLight: grayScale[100],
       grayLight: grayScale[200],
       grayMedium: grayScale[400],
-      black: '#000000',
+      grayDark: grayScale[600],
+      grayDark2: grayScale[800],
       white: '#ffffff',
     },
     accent: {
@@ -154,8 +161,8 @@ export const semanticTokens = {
     },
     brand: {
       primaryLight: brandPrimaryScale[300],
-      primaryMedium: brandPrimaryScale[600],
-      primaryDark: brandPrimaryScale[800],
+      primaryMedium: brandPrimaryScale[500],
+      primaryDark: brandPrimaryScale[700],
       secondaryMedium: brandSecondaryScale[600],
       tertiaryMedium: brandTertiaryScale[600],
     },
@@ -172,4 +179,126 @@ export const semanticTokens = {
   },
 } as const
 
-export type SemanticTokens = typeof semanticTokens
+// ── Component Tokens ─────────────────────────────────────────────────────────
+//
+// Maps Figma component variables (Component-Light.tokens.json) to semantic
+// tokens wherever Figma uses a 05-semantic alias, or to primitives where Figma
+// points directly to the 04-primative set.
+//
+// Access via useTheme():
+//   const { palette: { tokens } } = useTheme()
+//   tokens.components.button.solid.defaultBackground
+//
+export const componentTokens = {
+  button: {
+    // Focus ring — shared across all variants (border/brand/primary-dark)
+    focus: semanticTokens.border.brand.primaryDark,
+
+    // Solid (contained) · primary
+    solid: {
+      defaultBackground: semanticTokens.background.brand.primaryMedium,   // background/brand/primary-medium
+      hoverBackground:   semanticTokens.background.brand.primaryDark,      // background/brand/primary-dark
+      pressedBackground: semanticTokens.background.brand.primaryDark,      // background/brand/primary-dark
+      text:              semanticTokens.text.base.white,                    // text/base/white
+    },
+
+    // Solid (contained) · danger
+    solidDanger: {
+      defaultBackground: semanticTokens.background.system.errorDark,       // background/system/error-dark
+      hoverBackground:   semanticTokens.background.system.errorMedium,     // background/system/error-medium
+      pressedBackground: semanticTokens.background.system.errorDark,       // background/system/error-dark
+      text:              semanticTokens.text.base.white,                    // text/base/white
+    },
+
+    // Outline (outlined) · primary
+    outline: {
+      defaultBorder:     semanticTokens.border.brand.primaryDark,          // border/brand/primary-dark
+      defaultBackground: semanticTokens.background.base.white,             // background/base/white
+      hoverBorder:       semanticTokens.border.brand.primaryDark,          // border/brand/primary-dark (unchanged on hover)
+      hoverBackground:   semanticTokens.background.brand.primaryLight2,    // background/brand/primary-light-2
+      pressedBorder:     semanticTokens.border.brand.primaryDark,          // border/brand/primary-dark (unchanged on press)
+      pressedBackground: semanticTokens.background.base.white,             // background/base/white (revert)
+      text:              semanticTokens.text.brand.primaryDark,            // text/brand/primary-dark
+    },
+
+    // Outline (outlined) · danger
+    outlineDanger: {
+      defaultBorder:     semanticTokens.border.system.errorDark,           // border/system/error-dark
+      defaultBackground: semanticTokens.background.base.white,             // background/base/white
+      hoverBorder:       semanticTokens.border.system.errorMedium,         // border/system/error-medium
+      hoverBackground:   semanticTokens.background.system.errorLight,      // background/system/error-light
+      // Figma aliases pressed-border to background/system/error-medium (#ef4444)
+      pressedBorder:     semanticTokens.background.system.errorMedium,
+      pressedBackground: semanticTokens.background.base.white,             // background/base/white (revert)
+      text:              semanticTokens.text.system.error,                  // text/system/error
+    },
+
+    // Ghost · primary
+    ghost: {
+      textDefault:     semanticTokens.text.brand.primaryDark,              // text/brand/primary-dark
+      textHover:       semanticTokens.text.brand.primaryDark,              // text/brand/primary-dark (unchanged on hover)
+      hoverBackground: semanticTokens.background.brand.primaryLight2,      // background/brand/primary-light-2
+      textPressed:     semanticTokens.text.brand.primaryMedium,            // text/brand/primary-medium
+    },
+
+    // Ghost · icon (neutral gray)
+    ghostIcon: {
+      textDefault:     semanticTokens.text.base.primary,                   // icon/base/gray-dark → gray[900]
+      hoverBackground: semanticTokens.background.base.grayLight,           // background/base/gray-light
+    },
+
+    // Ghost · danger
+    ghostDanger: {
+      text:            semanticTokens.text.system.error,                    // text/system/error
+      hoverBackground: semanticTokens.background.system.errorLight,        // background/system/error-light
+      textPressed:     semanticTokens.text.system.error,                    // text/system/error (unchanged on press)
+    },
+  },
+
+  input: {
+    label: semanticTokens.text.base.primary,                               // text/base/primary
+    outline: {
+      textFill:          semanticTokens.text.base.primary,                 // text/base/primary
+      textDisable:       semanticTokens.text.base.secondary,               // text/base/secondary
+      placeholder:       semanticTokens.text.base.tertiary,                // text/base/tertiary
+      hintText:          semanticTokens.text.base.tertiary,                // text/base/tertiary
+      assistiveText:     semanticTokens.text.base.secondary,               // text/base/secondary
+      icon:              semanticTokens.text.base.primary,                 // icon/base/gray-dark → gray[900]
+      borderDefault:     semanticTokens.border.base.grayMedium,            // border/base/gray-medium
+      borderFocus:       semanticTokens.border.brand.primaryDark,          // border/brand/primary-dark
+      background:        semanticTokens.background.base.white,             // background/base/white
+      backgroundDisable: semanticTokens.background.base.grayLight,         // background/base/gray-light
+      error:             semanticTokens.text.system.error,                  // text/system/error
+    },
+  },
+
+  // Tag tokens alias primitives directly (04-primative set in Figma)
+  tag: {
+    text: {
+      gray:   grayScale[900],             // base/gray/900
+      red:    accentColors.red[900],      // base/accent/red/900
+      yellow: accentColors.yellow[900],   // base/accent/yellow/900
+      green:  brandTertiaryScale[900],    // brand/brand-tertiary/900
+      blue:   systemBlueScale[900],       // base/system/blue/900
+    },
+    background: {
+      gray:   grayScale[200],             // base/gray/200
+      red:    accentColors.red[200],      // base/accent/red/200
+      yellow: accentColors.yellow[300],   // base/accent/yellow/300
+      green:  accentColors.teal[300],     // base/accent/teal/300 (not system green!)
+      blue:   systemBlueScale[300],       // base/system/blue/300
+    },
+  },
+} as const
+
+// ── Combined Token Object ─────────────────────────────────────────────────────
+//
+// This is what `theme.palette.tokens` exposes. Composes semantic + component
+// tokens into one flat-ish object accessible from `useTheme()`.
+//
+export const allTokens = {
+  ...semanticTokens,
+  components: componentTokens,
+} as const
+
+export type SemanticTokens = typeof allTokens

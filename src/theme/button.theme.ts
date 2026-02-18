@@ -81,15 +81,15 @@ export const buttonTheme: ThemeOptions['components'] = {
       },
 
       // ── Contained · error (isDanger) ────────────────────────────────────────
-      // Default bg: error[700]  Hover bg: error[800]  Disabled: opacity 0.4
+      // Default bg: error[700]  Hover bg: error[500]  Active: error[700]  Disabled: opacity 0.4
       containedError: {
         backgroundColor: systemRedScale[700],
         color: '#ffffff',
         '&:hover': {
-          backgroundColor: systemRedScale[800],
+          backgroundColor: systemRedScale[500],
         },
         '&:active': {
-          backgroundColor: systemRedScale[900],
+          backgroundColor: systemRedScale[700],
         },
         '&:focus-visible': {
           outline: `2px solid ${systemRedScale[300]}`,
@@ -104,7 +104,7 @@ export const buttonTheme: ThemeOptions['components'] = {
 
       // ── Outlined · primary ───────────────────────────────────────────────────
       // Border: primary[700]  Text: primary[800]
-      // Hover bg: primary[100]  Hover border: primary[300]
+      // Hover bg: primary[100]  Border unchanged on hover/active
       // Disabled: opacity 0.4
       outlinedPrimary: {
         backgroundColor: '#ffffff',
@@ -112,11 +112,9 @@ export const buttonTheme: ThemeOptions['components'] = {
         color: brandPrimaryScale[800],
         '&:hover': {
           backgroundColor: brandPrimaryScale[100],
-          borderColor: brandPrimaryScale[300],
         },
         '&:active': {
-          backgroundColor: brandPrimaryScale[200],
-          borderColor: brandPrimaryScale[400],
+          backgroundColor: '#ffffff',
         },
         '&:focus-visible': {
           outline: `2px solid ${brandPrimaryScale[300]}`,
@@ -143,8 +141,8 @@ export const buttonTheme: ThemeOptions['components'] = {
           borderColor: systemRedScale[300],
         },
         '&:active': {
-          backgroundColor: systemRedScale[200],
-          borderColor: systemRedScale[400],
+          backgroundColor: '#ffffff',
+          borderColor: systemRedScale[500],
         },
         '&:focus-visible': {
           outline: `2px solid ${systemRedScale[300]}`,
@@ -172,7 +170,7 @@ export const buttonTheme: ThemeOptions['components'] = {
           backgroundColor: 'transparent',
           color: brandPrimaryScale[800],
           '&:hover': { backgroundColor: brandPrimaryScale[100] },
-          '&:active': { backgroundColor: brandPrimaryScale[200] },
+          '&:active': { backgroundColor: brandPrimaryScale[100], color: brandPrimaryScale[600] },
           '&:focus-visible': {
             outline: `2px solid ${brandPrimaryScale[300]}`,
             outlineOffset: 2,

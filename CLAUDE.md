@@ -76,30 +76,30 @@ Exports `baseTheme = createTheme({...})` — the single source of truth for all 
 
 All colors are defined in `base.theme.ts` as exported constants:
 
-| Export                | Palette key       | Scale   | Description                       |
-| --------------------- | ----------------- | ------- | --------------------------------- |
-| `brandPrimaryScale`   | `brandPrimary`    | 100–900 | Purple — MUI `primary`            |
-| `brandSecondaryScale` | `brandSecondary`  | 100–900 | Cream — MUI `secondary`           |
-| `brandTertiaryScale`  | `brandTertiary`   | 100–900 | Teal — MUI custom `tertiary`      |
-| `grayScale`           | `gray`            | 100–900 | Neutral gray                      |
-| `systemGreenScale`    | —                 | 100–900 | MUI `success`                     |
-| `systemRedScale`      | —                 | 100–900 | MUI `error`                       |
-| `systemYellowScale`   | —                 | 100–900 | MUI `warning`                     |
-| `systemBlueScale`     | —                 | 100–900 | MUI `info`                        |
-| `brandCiColors`       | `brandCi`         | named   | CI brand named colors             |
-| `transparentColors`   | `transparent`     | named   | Black/white overlay transparencies |
+| Export                | Palette key       | Scale  | Description                       |
+| --------------------- | ----------------- | ------ | --------------------------------- |
+| `brandPrimaryScale`   | `brandPrimary`    | 50–900 | Purple — MUI `primary`            |
+| `brandSecondaryScale` | `brandSecondary`  | 50–900 | Cream — MUI `secondary`           |
+| `brandTertiaryScale`  | `brandTertiary`   | 50–900 | Teal — MUI custom `tertiary`      |
+| `grayScale`           | `gray`            | 50–900 | Neutral gray                      |
+| `systemGreenScale`    | —                 | 50–900 | MUI `success`                     |
+| `systemRedScale`      | —                 | 50–900 | MUI `error`                       |
+| `systemYellowScale`   | —                 | 50–900 | MUI `warning`                     |
+| `systemBlueScale`     | —                 | 50–900 | MUI `info`                        |
+| `brandCiColors`       | `brandCi`         | named  | CI brand colors (lavender, taupe, frost, lightTawny, sienna, terraCotta, laurel, swamp, viridian) |
+| `transparentColors`   | `transparent`     | named  | Black/white overlay transparencies |
 
 **MUI Semantic mapping:**
 
-| MUI key     | Scale main (500) | Hex       | Shades available         |
-| ----------- | ---------------- | --------- | ------------------------ |
-| `primary`   | brandPrimary     | `#945dff` | 100–900 on palette color |
-| `secondary` | brandSecondary   | `#f3f1ed` | 100–900 on palette color |
-| `tertiary`  | brandTertiary    | `#3c919e` | via `augmentColor`       |
-| `error`     | systemRed        | `#ef4444` | 100–900 on palette color |
-| `warning`   | systemYellow     | `#f59e0b` | 100–900 on palette color |
-| `info`      | systemBlue       | `#0ea5e9` | 100–900 on palette color |
-| `success`   | systemGreen      | `#10b981` | 100–900 on palette color |
+| MUI key     | Scale main (500) | Hex       | Shades available        |
+| ----------- | ---------------- | --------- | ----------------------- |
+| `primary`   | brandPrimary     | `#945dff` | 50–900 on palette color |
+| `secondary` | brandSecondary   | `#f3f1ed` | 50–900 on palette color |
+| `tertiary`  | brandTertiary    | `#3c919e` | via `augmentColor`      |
+| `error`     | systemRed        | `#ef4444` | 50–900 on palette color |
+| `warning`   | systemYellow     | `#f59e0b` | 50–900 on palette color |
+| `info`      | systemBlue       | `#0ea5e9` | 50–900 on palette color |
+| `success`   | systemGreen      | `#10b981` | 50–900 on palette color |
 
 Usage: `theme.palette.primary[300]`, `theme.palette.error[700]`, etc.
 
@@ -109,20 +109,38 @@ Usage: `theme.palette.primary[300]`, `theme.palette.error[700]`, etc.
 
 Usage: `theme.palette.accent.teal[500]`, `theme.palette.accent.pink[200]`, etc.
 
-### Semantic Design Tokens
+### Design Token Hierarchy
 
-`src/theme/tokens.theme.ts` exports `semanticTokens` — a structured object that mirrors the Figma variable names 1:1. Use these in `.style.ts` files instead of raw palette shades to stay in sync with the designer.
+Tokens are structured in **three tiers** matching the Figma file structure. Always use the most specific tier available:
 
-**Naming convention:** Figma path → camelCase object access
+```
+Tier 1 — Primitive  (colors.ts)                   50–900 hex scale constants
+Tier 2 — Semantic   (tokens.theme.ts)             Figma 05-semantic: text/bg/fill/border
+Tier 3 — Component  (tokens.theme.ts components)  Figma 06-component: per-component slots
+```
 
-| Figma variable                  | Token access                                  |
-| ------------------------------- | --------------------------------------------- |
-| `text/base/primary`             | `tokens.text.base.primary`                    |
-| `background/system/error-light` | `tokens.background.system.errorLight`         |
-| `fill/accent/teal`              | `tokens.fill.accent.teal`                     |
-| `border/brand/primary-medium`   | `tokens.border.brand.primaryMedium`           |
+**Preference rule in `.style.ts` files:**
+> `tokens.components.*` → `tokens.text/background/fill/border.*` → (never use primitives directly in client code)
 
-**Token structure:**
+**In `src/theme/*.theme.ts` config files** (server-side only):
+> Use scale constants from `base.theme.ts` (e.g. `brandPrimaryScale[800]`). Cannot use `useTheme()` here.
+
+---
+
+#### Tier 2 — Semantic Tokens
+
+`src/theme/tokens.theme.ts` exports `semanticTokens` — mirrors Figma `05-semantic` variable names.
+
+**Naming convention:** Figma path (kebab-case) → camelCase object access
+
+| Figma variable                  | Token access                              |
+| ------------------------------- | ----------------------------------------- |
+| `text/base/primary`             | `tokens.text.base.primary`               |
+| `background/system/error-light` | `tokens.background.system.errorLight`    |
+| `fill/accent/teal`              | `tokens.fill.accent.teal`                |
+| `border/brand/primary-medium`   | `tokens.border.brand.primaryMedium`      |
+
+**Semantic token structure:**
 
 ```
 tokens
@@ -132,20 +150,60 @@ tokens
 │   ├── system      (error, warning, success, info)
 │   └── link        (primary, primaryHover)
 ├── background
-│   ├── base        (white, grayLight, black)
+│   ├── brand       (primaryLight, primaryLight2, primaryMedium, primaryDark)
+│   ├── base        (white, grayLight, grayDark)
 │   ├── system      (errorLight/Medium/Dark, warningLight/Medium/Dark, successLight/Medium/Dark, infoLight/Medium/Dark)
 │   ├── accent      (red, orange, yellow, lime, green, teal, sky, blue, indigo, violet, purple, pink)
 │   └── transparent (black10, black25, white10, white25)
 ├── fill
 │   ├── brand       (primaryVeryLight/Light/Medium/Dark, secondaryLight/Medium/Dark, tertiaryLight/Medium/Dark)
 │   ├── overlay     (black, white)
-│   ├── base        (grayVeryLight, grayLight, grayMedium, black, white)
+│   ├── base        (grayVeryLight, grayLight, grayMedium, grayDark, grayDark2, white)
 │   └── accent      (red, orange, yellow, lime, green, teal, sky, blue, indigo, violet, purple, pink)
 └── border
     ├── base        (grayLight, grayMedium)
     ├── brand       (primaryLight/Medium/Dark, secondaryMedium, tertiaryMedium)
     └── system      (errorMedium/Dark, warningMedium/Dark, successMedium/Dark, infoMedium/Dark)
 ```
+
+---
+
+#### Tier 3 — Component Tokens
+
+`src/theme/tokens.theme.ts` also exports `componentTokens` — mirrors Figma `06-component` (Component-Light.tokens.json). Each slot references a semantic token (or primitive where Figma itself references the primitive set).
+
+**Component token structure:**
+
+```
+tokens.components
+├── button
+│   ├── focus                         (shared focus-ring color)
+│   ├── solid                         (contained primary: defaultBackground/hoverBackground/pressedBackground/text)
+│   ├── solidDanger                   (contained danger: same slots)
+│   ├── outline                       (outlined primary: defaultBorder/defaultBackground/hover*/pressed*/text)
+│   ├── outlineDanger                 (outlined danger: same slots)
+│   ├── ghost                         (ghost primary: textDefault/textHover/hoverBackground/textPressed)
+│   ├── ghostIcon                     (ghost neutral icon: textDefault/hoverBackground)
+│   └── ghostDanger                   (ghost danger: text/hoverBackground/textPressed)
+├── input
+│   ├── label
+│   └── outline                       (textFill/textDisable/placeholder/hintText/assistiveText/icon/
+│                                      borderDefault/borderFocus/background/backgroundDisable/error)
+└── tag
+    ├── text                          (gray/red/yellow/green/blue)
+    └── background                    (gray/red/yellow/green/blue)
+```
+
+**Naming convention:** Figma path → camelCase
+
+| Figma variable                        | Token access                                         |
+| ------------------------------------- | ---------------------------------------------------- |
+| `button/solid/default-background`     | `tokens.components.button.solid.defaultBackground`   |
+| `button/outline/hover-background`     | `tokens.components.button.outline.hoverBackground`   |
+| `input/outline/border-focus`          | `tokens.components.input.outline.borderFocus`        |
+| `tag/background/red`                  | `tokens.components.tag.background.red`               |
+
+---
 
 **Usage in `.style.ts`:**
 
@@ -156,18 +214,23 @@ const useStyles = () => {
   const { palette: { tokens } } = useTheme()
 
   return {
+    // ✅ Tier 3 — Component token (most specific, use when building the component)
+    buttonBg: {
+      backgroundColor: tokens.components.button.solid.defaultBackground,
+    } satisfies SxProps<Theme>,
+
+    // ✅ Tier 2 — Semantic token (use for general layout/typography)
     errorText: {
       color: tokens.text.system.error,
     } satisfies SxProps<Theme>,
-    card: {
-      backgroundColor: tokens.background.base.white,
-      borderColor: tokens.border.base.grayLight,
-    } satisfies SxProps<Theme>,
+
+    // ❌ Never use primitives directly in client code
+    // color: brandPrimaryScale[800]  ← WRONG
   }
 }
 ```
 
-Tokens are available on `theme.palette.tokens` and typed as `SemanticTokens` from `src/theme/tokens.theme.ts`.
+Tokens are available on `theme.palette.tokens` and typed as `SemanticTokens` (which includes the `components` key) from `src/theme/tokens.theme.ts`.
 
 ### MUI Type Augmentation
 
@@ -218,8 +281,8 @@ Custom variants require type augmentation — declared in `src/types/mui.d.ts`.
 
 ```
 src/theme/
-├── colors.ts                   # Raw color scale constants (single source of truth)
-├── tokens.theme.ts             # Semantic tokens mirroring Figma variables
+├── colors.ts                   # Raw color scale constants — Tier 1 primitives
+├── tokens.theme.ts             # Tier 2 semantic + Tier 3 component tokens (allTokens → palette.tokens)
 ├── base.theme.ts               # baseTheme: palette (includes tokens), breakpoints, shape, spacing
 ├── typography.theme.ts         # Typography scale mirroring Figma type system
 ├── alert.theme.ts
@@ -238,7 +301,8 @@ src/types/
 
 - Each component file handles **one MUI component** only — do not mix overrides
 - Always import color scales from `base.theme.ts` (re-exports from `colors.ts`), never hardcode hex values
-- Prefer `tokens.*` over raw palette shades in `.style.ts` files — mirrors Figma naming
+- **Token preference in `.style.ts`:** `tokens.components.*` → `tokens.text/background/fill/border.*` → never raw primitives
+- **Token preference in `src/theme/*.theme.ts`:** always use scale constants (e.g. `brandPrimaryScale[800]`); these are server-only files where `useTheme()` is unavailable
 - `colors.ts` → `tokens.theme.ts` → `base.theme.ts` → `typography.theme.ts` → `index.ts` (import order, no circular deps)
 - `base.theme.ts` creates `baseTheme`; `index.ts` extends it with typography, components, and `tertiary`
 - Custom palette colors and typography variants not in MUI types **must** be declared in `src/types/mui.d.ts`

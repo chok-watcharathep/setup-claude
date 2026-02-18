@@ -7,6 +7,7 @@
 // ─── Brand Primary (Purple) ───────────────────────────────────────────────────
 
 export const brandPrimaryScale = {
+  50: '#f2f2ff',
   100: '#ede8ff',
   200: '#dcd4ff',
   300: '#c5b1ff',
@@ -21,6 +22,7 @@ export const brandPrimaryScale = {
 // ─── Brand Secondary (Cream) ──────────────────────────────────────────────────
 
 export const brandSecondaryScale = {
+  50: '#fefefd',
   100: '#fbfbf9',
   200: '#f9f9f7',
   300: '#f7f6f3',
@@ -35,6 +37,7 @@ export const brandSecondaryScale = {
 // ─── Brand Tertiary (Teal) ────────────────────────────────────────────────────
 
 export const brandTertiaryScale = {
+  50: '#f1fafa',
   100: '#dbf0f2',
   200: '#bce1e5',
   300: '#8dccd3',
@@ -49,6 +52,7 @@ export const brandTertiaryScale = {
 // ─── Neutral Gray ─────────────────────────────────────────────────────────────
 
 export const grayScale = {
+  50: '#fafafa',
   100: '#f5f4f5',
   200: '#e6e4e7',
   300: '#d7d5d8',
@@ -63,6 +67,7 @@ export const grayScale = {
 // ─── System: Success (Green) ──────────────────────────────────────────────────
 
 export const systemGreenScale = {
+  50: '#ecfdf4',
   100: '#d1fae5',
   200: '#a7f3d0',
   300: '#6ee7b7',
@@ -77,6 +82,7 @@ export const systemGreenScale = {
 // ─── System: Error (Red) ──────────────────────────────────────────────────────
 
 export const systemRedScale = {
+  50: '#fdf3f4',
   100: '#fee2e2',
   200: '#fecaca',
   300: '#fca5a5',
@@ -91,6 +97,7 @@ export const systemRedScale = {
 // ─── System: Warning (Yellow) ─────────────────────────────────────────────────
 
 export const systemYellowScale = {
+  50: '#fefce8',
   100: '#fef3c7',
   200: '#fde68a',
   300: '#fcd34d',
@@ -105,6 +112,7 @@ export const systemYellowScale = {
 // ─── System: Info (Blue) ──────────────────────────────────────────────────────
 
 export const systemBlueScale = {
+  50: '#eff8ff',
   100: '#e0f2fe',
   200: '#bae6fd',
   300: '#78d3ff',
@@ -120,6 +128,8 @@ export const systemBlueScale = {
 
 export const brandCiColors = {
   lavender: '#945dff',
+  taupe: '#272428',
+  frost: '#e7e7e7',
   lightTawny: '#e7d6cd',
   sienna: '#7c4b3c',
   terraCotta: '#752a19',
@@ -170,7 +180,7 @@ export const accentColors = {
   },
   yellow: {
     50: '#fffae6',
-    100: '#ffeebf',
+    100: '#fff1b2',
     200: '#ffea8d',
     300: '#ffe059',
     400: '#ffda39',

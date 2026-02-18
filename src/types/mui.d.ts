@@ -4,8 +4,9 @@ import type { SemanticTokens } from '../theme/tokens.theme'
 
 // ─── Shared Color Scale Types ─────────────────────────────────────────────────
 
-/** 100–900 scale used by brand/gray palettes */
+/** 50–900 scale used by brand/gray palettes */
 interface ColorScale {
+  50: string
   100: string
   200: string
   300: string
@@ -52,6 +53,8 @@ interface AccentPalette {
 
 interface BrandCiPalette {
   lavender: string
+  taupe: string
+  frost: string
   lightTawny: string
   sienna: string
   terraCotta: string
@@ -139,6 +142,7 @@ declare module '@mui/material/styles' {
    * All shades are optional — only present when explicitly provided in the theme.
    */
   interface PaletteColor {
+    50?: string
     100?: string
     200?: string
     300?: string
@@ -152,6 +156,7 @@ declare module '@mui/material/styles' {
 
   /** Allow shades to be passed as input when creating the theme */
   interface SimplePaletteColorOptions {
+    50?: string
     100?: string
     200?: string
     300?: string

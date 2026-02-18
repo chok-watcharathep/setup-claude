@@ -12,7 +12,7 @@ import {
   transparentColors,
   accentColors,
 } from './colors'
-import { semanticTokens } from './tokens.theme'
+import { allTokens } from './tokens.theme'
 
 // Re-export scales so external files can import from base.theme.ts as before
 export {
@@ -92,7 +92,7 @@ export const baseTheme = createTheme({
     brandCi: brandCiColors,
     transparent: transparentColors,
     accent: accentColors,
-    tokens: semanticTokens,
+    tokens: allTokens,
   },
   breakpoints: {
     values: {
