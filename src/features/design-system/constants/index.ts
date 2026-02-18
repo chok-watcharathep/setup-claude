@@ -30,6 +30,7 @@ export const designSystemNav: DesignSystemNavGroup[] = [
       { label: 'Select', href: '/design-system/select' },
       { label: 'Switch', href: '/design-system/switch' },
       { label: 'Tabs', href: '/design-system/tabs' },
+      { label: 'Tag', href: '/design-system/tag' },
       { label: 'Text Field', href: '/design-system/text-field' },
       { label: 'Tooltip', href: '/design-system/tooltip' },
     ],
