@@ -1,5 +1,5 @@
 import type { ThemeOptions } from '@mui/material/styles'
-import { brandPrimaryScale } from './base.theme'
+import { semanticTokens } from './tokens.theme'
 
 // ─── Link Theme ───────────────────────────────────────────────────────────────
 //
@@ -7,11 +7,11 @@ import { brandPrimaryScale } from './base.theme'
 //   Text link — https://www.figma.com/design/FMMcAq069dN19ohkPAloGY?node-id=5350-6846
 //
 // States:
-//   Default        — no underline, color primary[800] #5f18bf
-//   Hover          — underline, color primary[600] #8030f7
-//   Pressed/Active — underline, color reverts to primary[800]
+//   Default        — no underline, color tokens.text.link.primary
+//   Hover          — underline, color tokens.text.link.primaryHover
+//   Pressed/Active — underline, reverts to tokens.text.link.primary
 //   Disabled       — opacity 0.4, pointer-events none  (set aria-disabled="true")
-//   Focus          — pill outline: 1px solid primary[700], border-radius 100px
+//   Focus          — pill outline: 1px solid tokens.border.brand.primaryDark
 //
 // Sizes (use via Typography variant prop):
 //   caption  → variant="captionSemiBold"  12px / 18px lh
@@ -25,21 +25,21 @@ export const linkTheme: ThemeOptions['components'] = {
     },
     styleOverrides: {
       root: {
-        color: brandPrimaryScale[800],
+        color: semanticTokens.text.link.primary,
         fontWeight: 600,
 
         '&:hover': {
-          color: brandPrimaryScale[600],
+          color: semanticTokens.text.link.primaryHover,
         },
 
         // Active reverts to default color (underline persists from :hover)
         '&:active': {
-          color: brandPrimaryScale[800],
+          color: semanticTokens.text.link.primary,
         },
 
         // Pill-shaped focus ring — matches Figma focus state
         '&:focus-visible': {
-          outline: `1px solid ${brandPrimaryScale[700]}`,
+          outline: `1px solid ${semanticTokens.border.brand.primaryDark}`,
           outlineOffset: 3,
           borderRadius: '100px',
         },

@@ -31,3 +31,6 @@ next-env.d.ts
 
 # editors
 .idea/
+
+# generated token map (pnpm tokens:map output)
+token-map.json

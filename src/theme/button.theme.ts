@@ -1,5 +1,5 @@
 import type { ThemeOptions } from '@mui/material/styles'
-import { brandPrimaryScale, systemRedScale } from './base.theme'
+import { componentTokens, semanticTokens } from './tokens.theme'
 
 // ─── Button Theme ─────────────────────────────────────────────────────────────
 //
@@ -16,6 +16,8 @@ import { brandPrimaryScale, systemRedScale } from './base.theme'
 // Padding notes:
 //   Contained/Outlined: px=16px  Ghost: px=12px (narrower by design)
 //   Outlined padding is 1px less on each side (vertical) to compensate for border.
+
+const btn = componentTokens.button
 
 export const buttonTheme: ThemeOptions['components'] = {
   MuiButton: {
@@ -59,146 +61,138 @@ export const buttonTheme: ThemeOptions['components'] = {
       outlinedSizeLarge: { padding: '13.5px 19px' },
 
       // ── Contained · primary ──────────────────────────────────────────────────
-      // Default bg: primary[500]  Hover bg: primary[800]  Disabled: opacity 0.4
+      // tokens.components.button.solid.*
       containedPrimary: {
-        backgroundColor: brandPrimaryScale[500],
-        color: '#ffffff',
+        backgroundColor: btn.solid.defaultBackground,
+        color: btn.solid.text,
         '&:hover': {
-          backgroundColor: brandPrimaryScale[800],
+          backgroundColor: btn.solid.hoverBackground,
         },
         '&:active': {
-          backgroundColor: brandPrimaryScale[900],
+          backgroundColor: btn.solid.pressedBackground,
         },
         '&:focus-visible': {
-          outline: `2px solid ${brandPrimaryScale[300]}`,
+          outline: `2px solid ${btn.focus}`,
           outlineOffset: 2,
         },
         '&.Mui-disabled': {
-          backgroundColor: brandPrimaryScale[800],
-          color: '#ffffff',
+          backgroundColor: btn.solid.hoverBackground,
+          color: btn.solid.text,
           opacity: 0.4,
         },
       },
 
       // ── Contained · error (isDanger) ────────────────────────────────────────
-      // Default bg: error[700]  Hover bg: error[500]  Active: error[700]  Disabled: opacity 0.4
+      // tokens.components.button.solidDanger.*
       containedError: {
-        backgroundColor: systemRedScale[700],
-        color: '#ffffff',
+        backgroundColor: btn.solidDanger.defaultBackground,
+        color: btn.solidDanger.text,
         '&:hover': {
-          backgroundColor: systemRedScale[500],
+          backgroundColor: btn.solidDanger.hoverBackground,
         },
         '&:active': {
-          backgroundColor: systemRedScale[700],
+          backgroundColor: btn.solidDanger.pressedBackground,
         },
         '&:focus-visible': {
-          outline: `2px solid ${systemRedScale[300]}`,
+          outline: `2px solid ${semanticTokens.border.system.errorMedium}`,
           outlineOffset: 2,
         },
         '&.Mui-disabled': {
-          backgroundColor: systemRedScale[800],
-          color: '#ffffff',
+          backgroundColor: btn.solidDanger.defaultBackground,
+          color: btn.solidDanger.text,
           opacity: 0.4,
         },
       },
 
       // ── Outlined · primary ───────────────────────────────────────────────────
-      // Border: primary[700]  Text: primary[800]
-      // Hover bg: primary[100]  Border unchanged on hover/active
-      // Disabled: opacity 0.4
+      // tokens.components.button.outline.*
       outlinedPrimary: {
-        backgroundColor: '#ffffff',
-        borderColor: brandPrimaryScale[700],
-        color: brandPrimaryScale[800],
+        backgroundColor: btn.outline.defaultBackground,
+        borderColor: btn.outline.defaultBorder,
+        color: btn.outline.text,
         '&:hover': {
-          backgroundColor: brandPrimaryScale[100],
+          backgroundColor: btn.outline.hoverBackground,
         },
         '&:active': {
-          backgroundColor: '#ffffff',
+          backgroundColor: btn.outline.pressedBackground,
         },
         '&:focus-visible': {
-          outline: `2px solid ${brandPrimaryScale[300]}`,
+          outline: `2px solid ${btn.focus}`,
           outlineOffset: 2,
         },
         '&.Mui-disabled': {
-          backgroundColor: '#ffffff',
-          borderColor: brandPrimaryScale[700],
-          color: brandPrimaryScale[800],
+          backgroundColor: btn.outline.defaultBackground,
+          borderColor: btn.outline.defaultBorder,
+          color: btn.outline.text,
           opacity: 0.4,
         },
       },
 
       // ── Outlined · error (isDanger) ──────────────────────────────────────────
-      // Border: error[600]  Text: error[700]
-      // Hover bg: error[100]  Hover border: error[300]
-      // Disabled: opacity 0.4
+      // tokens.components.button.outlineDanger.*
       outlinedError: {
-        backgroundColor: '#ffffff',
-        borderColor: systemRedScale[600],
-        color: systemRedScale[700],
+        backgroundColor: btn.outlineDanger.defaultBackground,
+        borderColor: btn.outlineDanger.defaultBorder,
+        color: btn.outlineDanger.text,
         '&:hover': {
-          backgroundColor: systemRedScale[100],
-          borderColor: systemRedScale[300],
+          backgroundColor: btn.outlineDanger.hoverBackground,
+          borderColor: btn.outlineDanger.hoverBorder,
         },
         '&:active': {
-          backgroundColor: '#ffffff',
-          borderColor: systemRedScale[500],
+          backgroundColor: btn.outlineDanger.pressedBackground,
+          borderColor: btn.outlineDanger.pressedBorder,
         },
         '&:focus-visible': {
-          outline: `2px solid ${systemRedScale[300]}`,
+          outline: `2px solid ${semanticTokens.border.system.errorMedium}`,
           outlineOffset: 2,
         },
         '&.Mui-disabled': {
-          backgroundColor: '#ffffff',
-          borderColor: systemRedScale[600],
-          color: systemRedScale[700],
+          backgroundColor: btn.outlineDanger.defaultBackground,
+          borderColor: btn.outlineDanger.defaultBorder,
+          color: btn.outlineDanger.text,
           opacity: 0.4,
         },
       },
     },
 
     // ── Ghost: custom variant ──────────────────────────────────────────────────
-    // No background or border at rest. Transparent until hovered.
-    // px=12px (narrower than contained/outlined 16px — per Figma spec).
     variants: [
       // ── Ghost · primary ─────────────────────────────────────────────────────
-      // Default: transparent  Text: primary[800]
-      // Hover bg: primary[100]  Disabled: opacity 0.4
+      // tokens.components.button.ghost.*
       {
         props: { variant: 'ghost', color: 'primary' } as const,
         style: {
           backgroundColor: 'transparent',
-          color: brandPrimaryScale[800],
-          '&:hover': { backgroundColor: brandPrimaryScale[100] },
-          '&:active': { backgroundColor: brandPrimaryScale[100], color: brandPrimaryScale[600] },
+          color: btn.ghost.textDefault,
+          '&:hover': { backgroundColor: btn.ghost.hoverBackground },
+          '&:active': { backgroundColor: btn.ghost.hoverBackground, color: btn.ghost.textPressed },
           '&:focus-visible': {
-            outline: `2px solid ${brandPrimaryScale[300]}`,
+            outline: `2px solid ${btn.focus}`,
             outlineOffset: 2,
           },
           '&.Mui-disabled': {
             backgroundColor: 'transparent',
-            color: brandPrimaryScale[800],
+            color: btn.ghost.textDefault,
             opacity: 0.4,
           },
         },
       },
       // ── Ghost · error (isDanger) ─────────────────────────────────────────────
-      // Default: transparent  Text: error[700]
-      // Hover bg: error[100]  Disabled: opacity 0.4
+      // tokens.components.button.ghostDanger.*
       {
         props: { variant: 'ghost', color: 'error' } as const,
         style: {
           backgroundColor: 'transparent',
-          color: systemRedScale[700],
-          '&:hover': { backgroundColor: systemRedScale[100] },
-          '&:active': { backgroundColor: systemRedScale[200] },
+          color: btn.ghostDanger.text,
+          '&:hover': { backgroundColor: btn.ghostDanger.hoverBackground },
+          '&:active': { backgroundColor: btn.ghostDanger.hoverBackground },
           '&:focus-visible': {
-            outline: `2px solid ${systemRedScale[300]}`,
+            outline: `2px solid ${semanticTokens.border.system.errorMedium}`,
             outlineOffset: 2,
           },
           '&.Mui-disabled': {
             backgroundColor: 'transparent',
-            color: systemRedScale[700],
+            color: btn.ghostDanger.text,
             opacity: 0.4,
           },
         },

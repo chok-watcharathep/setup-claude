@@ -10,7 +10,8 @@
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "format": "prettier --write .",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "tokens:map": "node scripts/map-tokens.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
