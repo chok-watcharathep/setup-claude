@@ -2,6 +2,7 @@ import { createTheme } from '@mui/material/styles'
 import { baseTheme, brandTertiaryScale } from './base.theme'
 import { typographyTheme } from './typography.theme'
 import { alertTheme } from './alert.theme'
+import { checkboxTheme } from './checkbox.theme'
 import { autocompleteTheme } from './autocomplete.theme'
 import { breadcrumbsTheme } from './breadcrumbs.theme'
 import { buttonTheme } from './button.theme'
@@ -19,6 +20,7 @@ import { modalTheme } from './modal.theme'
 import { paginationTheme } from './pagination.theme'
 import { paperTheme } from './paper.theme'
 import { progressbarTheme } from './progressbar.theme'
+import { radioTheme } from './radio.theme'
 import { selectTheme } from './select.theme'
 import { switchTheme } from './switch.theme'
 import { tabsTheme } from './tabs.theme'
@@ -55,6 +57,7 @@ const theme = createTheme(baseTheme, {
     },
     ...alertTheme,
     ...autocompleteTheme,
+    ...checkboxTheme,
     ...breadcrumbsTheme,
     ...buttonTheme,
     ...cardTheme,
@@ -71,6 +74,7 @@ const theme = createTheme(baseTheme, {
     ...paginationTheme,
     ...paperTheme,
     ...progressbarTheme,
+    ...radioTheme,
     ...selectTheme,
     ...switchTheme,
     ...tabsTheme,
