@@ -128,6 +128,20 @@ When adding a new theme component override, add a corresponding page here to sho
 
 **Styling:** `.style.ts` files with `useTheme()`, return `SxProps`. Inline `style={{ }}` is **forbidden**.
 
+**Spacing:** Always use **numbers** for `gap`, `padding`, `margin`, and related spacing props — never string `'px'` values. MUI multiplies the number by the base spacing (8px), so changing the base spacing scales the whole design without touching component files.
+```ts
+gap: 1       // ✅  → 8px
+padding: 0.5 // ✅  → 4px
+gap: '8px'   // ❌
+```
+
+**Border radius:** Use numbers (theme spacing multiplier) where applicable. Use a string `'px'` value **only** when the radius is > 100px (pill shapes that the design system spacing does not scale, e.g. `borderRadius: '100px'`).
+```ts
+borderRadius: 1      // ✅  → 8px
+borderRadius: '100px' // ✅  pill — exceeds 100px exception
+borderRadius: '8px'  // ❌
+```
+
 **Barrel exports:** Every directory **must** have `index.ts`. Import from barrel, not file directly.
 ```ts
 import { Button } from '@/components/ui'   // ✅

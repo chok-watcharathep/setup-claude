@@ -2,10 +2,10 @@ import { useTheme } from '@mui/material/styles'
 import type { SxProps, Theme } from '@mui/material'
 import type { TagColor, TagSize } from './Tag'
 
-const sizeConfig: Record<TagSize, { py: string; px: string; dotSize: number }> = {
-  xs: { py: '2px',  px: '8px',  dotSize: 6 },
-  sm: { py: '4px',  px: '12px', dotSize: 8 },
-  md: { py: '4px',  px: '12px', dotSize: 8 },
+const sizeConfig: Record<TagSize, { py: number; px: number; dotSize: number }> = {
+  xs: { py: 0.25, px: 1,   dotSize: 6 },
+  sm: { py: 0.5,  px: 1.5, dotSize: 8 },
+  md: { py: 0.5,  px: 1.5, dotSize: 8 },
 }
 
 const useStyles = ({ color, size }: { color: TagColor; size: TagSize }) => {
@@ -19,12 +19,12 @@ const useStyles = ({ color, size }: { color: TagColor; size: TagSize }) => {
     root: {
       display: 'inline-flex',
       alignItems: 'center',
-      gap: '4px',
+      gap: 0.5,
       paddingTop: py,
       paddingBottom: py,
       paddingLeft: px,
       paddingRight: px,
-      borderRadius: '8px',
+      borderRadius: 1,
       backgroundColor: tokens.components.tag.background[color],
     } satisfies SxProps<Theme>,
 

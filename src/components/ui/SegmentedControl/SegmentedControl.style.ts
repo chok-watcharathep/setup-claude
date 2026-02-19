@@ -22,11 +22,11 @@ const useStyles = () => {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: '2px',
+    gap: 0.25,
     height: 36,
     minWidth: 80,
-    paddingLeft: '12px',
-    paddingRight: '12px',
+    paddingLeft: 1.5,
+    paddingRight: 1.5,
     borderRadius: '100px',
     border: '1px solid transparent',
     flexShrink: 0,
@@ -37,13 +37,13 @@ const useStyles = () => {
     root: {
       display: 'inline-flex',
       flexDirection: 'column',
-      gap: '8px',
+      gap: 1,
     } satisfies SxProps<Theme>,
 
     labelRow: {
       display: 'flex',
       alignItems: 'center',
-      gap: '4px',
+      gap: 0.5,
     } satisfies SxProps<Theme>,
 
     fieldLabel: {
@@ -58,8 +58,8 @@ const useStyles = () => {
     track: {
       display: 'flex',
       alignItems: 'center',
-      gap: '4px',
-      padding: '4px',
+      gap: 0.5,
+      padding: 0.5,
       backgroundColor: tokens.background.base.grayLight,
       borderRadius: '100px',
     } satisfies SxProps<Theme>,
