@@ -9,11 +9,11 @@ const inp = componentTokens.input
 export const formHelperTextTheme: ThemeOptions['components'] = {
   MuiFormHelperText: {
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         fontSize: '0.875rem',    // body-s-regular: 14px
         lineHeight: '1.3125rem', // 21px
         fontWeight: 400,
-        marginTop: '4px',
+        marginTop: theme.spacing(0.5),
         marginLeft: 0,
         marginRight: 0,
         color: inp.outline.assistiveText,
@@ -21,7 +21,7 @@ export const formHelperTextTheme: ThemeOptions['components'] = {
         '&.Mui-error': {
           color: inp.outline.error,
         },
-      },
+      }),
     },
   },
 }

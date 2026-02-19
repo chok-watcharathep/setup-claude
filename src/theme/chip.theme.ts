@@ -24,13 +24,13 @@ export const chipTheme: ThemeOptions['components'] = {
       variant: 'outlined',
     },
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         fontFamily: 'inherit',
         fontSize: '1rem',     // body-m: 16px
         lineHeight: '1.5rem', // 24px
         fontWeight: 400,
-        gap: 4,
-      },
+        gap: theme.spacing(0.5),
+      }),
 
       // ── Outlined (Default + Hover + Disabled states) ─────────────────────
       outlined: {
@@ -64,16 +64,18 @@ export const chipTheme: ThemeOptions['components'] = {
       },
 
       // ── Sizes ─────────────────────────────────────────────────────────────
-      sizeSmall: {
+      sizeSmall: ({ theme }) => ({
         height: 28,
-        borderRadius: 8,
-        padding: '0 12px',
-      },
-      sizeMedium: {
+        borderRadius: theme.spacing(1),
+        paddingLeft: theme.spacing(1.5),
+        paddingRight: theme.spacing(1.5),
+      }),
+      sizeMedium: ({ theme }) => ({
         height: 36,
-        borderRadius: 12,
-        padding: '0 12px',
-      },
+        borderRadius: theme.spacing(1.5),
+        paddingLeft: theme.spacing(1.5),
+        paddingRight: theme.spacing(1.5),
+      }),
 
       // ── Label (root owns padding; label has none) ──────────────────────────
       label: {
@@ -111,11 +113,12 @@ export const chipTheme: ThemeOptions['components'] = {
       // ── Large size (md in Figma: 48px · 16px radius · 16px padding) ────────
       {
         props: { size: 'large' } as const,
-        style: {
+        style: ({ theme }) => ({
           height: 48,
-          borderRadius: 16,
-          padding: '0 16px',
-        },
+          borderRadius: theme.spacing(2),
+          paddingLeft: theme.spacing(2),
+          paddingRight: theme.spacing(2),
+        }),
       },
     ],
   },

@@ -7,13 +7,13 @@ export const alertTheme: ThemeOptions['components'] = {
       variant: 'standard',
     },
     styleOverrides: {
-      root: {
-        borderRadius: 8,
-        padding: '12px 8px',
-        gap: '4px',
+      root: ({ theme }) => ({
+        borderRadius: theme.spacing(1),
+        padding: theme.spacing(1.5, 1),
+        gap: theme.spacing(0.5),
         alignItems: 'flex-start',
         boxShadow: '0px 0px 5px 0px rgba(0, 0, 0, 0.05)',
-      },
+      }),
       icon: {
         padding: 0,
         marginRight: 0,
@@ -28,16 +28,16 @@ export const alertTheme: ThemeOptions['components'] = {
         flex: 1,
         minWidth: 0,
       },
-      action: {
+      action: ({ theme }) => ({
         padding: 0,
         marginRight: 0,
         alignItems: 'flex-start',
         '& .MuiIconButton-root': {
-          padding: '2px',
+          padding: theme.spacing(0.25),
           color: 'inherit',
           '& svg': { fontSize: '20px' },
         },
-      },
+      }),
       standardSuccess: {
         backgroundColor: semanticTokens.background.system.successLight,
         color: semanticTokens.text.base.primary,

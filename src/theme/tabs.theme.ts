@@ -35,17 +35,20 @@ export const tabsTheme: ThemeOptions['components'] = {
       disableRipple: true,
     },
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         position: 'relative',
         textTransform: 'none',
         minHeight: 'unset',
-        padding: '12px 24px',
+        paddingTop: theme.spacing(1.5),
+        paddingBottom: theme.spacing(1.5),
+        paddingLeft: theme.spacing(3),
+        paddingRight: theme.spacing(3),
         fontSize: '1rem',        // body-m: 16px
         lineHeight: '1.5rem',    // 24px
         fontWeight: 400,
         color: semanticTokens.text.base.secondary,
-        borderRadius: '8px 8px 0 0',
-        gap: 4,
+        borderRadius: `${theme.spacing(1)} ${theme.spacing(1)} 0 0`,
+        gap: theme.spacing(0.5),
 
         // 1px gray underline via ::after — zero layout impact, always visible on hover
         '&::after': {
@@ -54,7 +57,7 @@ export const tabsTheme: ThemeOptions['components'] = {
           bottom: 0,
           left: 0,
           right: 0,
-          height: '1px',
+          height: 1,
           backgroundColor: semanticTokens.border.base.grayLight,
           pointerEvents: 'none',
         },
@@ -76,7 +79,7 @@ export const tabsTheme: ThemeOptions['components'] = {
           outline: `2px solid ${semanticTokens.border.brand.primaryDark}`,
           outlineOffset: -2,
         },
-      },
+      }),
     },
   },
 }

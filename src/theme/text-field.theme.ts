@@ -23,11 +23,11 @@ export const textFieldTheme: ThemeOptions['components'] = {
       InputLabelProps: { shrink: true },
     },
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         // ── Label: sits statically above the input, not floating in the notch ──
         '& .MuiInputLabel-root': {
           position: 'relative',
-          marginBottom: '4px',
+          marginBottom: theme.spacing(0.5),
           fontSize: '1rem',        // body-m-semibold: 16px
           lineHeight: '1.5rem',    // 24px
           fontWeight: 600,
@@ -55,18 +55,21 @@ export const textFieldTheme: ThemeOptions['components'] = {
         '& .MuiOutlinedInput-notchedOutline legend': {
           maxWidth: '0 !important',
         },
-      },
+      }),
     },
   },
 
   MuiOutlinedInput: {
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         height: 48,
-        borderRadius: 8,
+        borderRadius: theme.spacing(1),
         backgroundColor: inp.outline.background,
-        padding: '0 12px',
-        gap: 8,
+        paddingTop: 0,
+        paddingBottom: 0,
+        paddingLeft: theme.spacing(1.5),
+        paddingRight: theme.spacing(1.5),
+        gap: theme.spacing(1),
 
         // Default border
         '& .MuiOutlinedInput-notchedOutline': {
@@ -104,7 +107,7 @@ export const textFieldTheme: ThemeOptions['components'] = {
         '&.Mui-disabled .MuiInputAdornment-root': {
           color: inp.outline.textDisable,
         },
-      },
+      }),
 
       input: {
         padding: 0,
@@ -121,8 +124,8 @@ export const textFieldTheme: ThemeOptions['components'] = {
       },
 
       // Keep 12px side padding unchanged when adornments are present
-      adornedStart: { paddingLeft: '12px' },
-      adornedEnd: { paddingRight: '12px' },
+      adornedStart: ({ theme }) => ({ paddingLeft: theme.spacing(1.5) }),
+      adornedEnd: ({ theme }) => ({ paddingRight: theme.spacing(1.5) }),
     },
   },
 }

@@ -26,13 +26,13 @@ export const buttonTheme: ThemeOptions['components'] = {
     },
     styleOverrides: {
       // ── Base ────────────────────────────────────────────────────────────────
-      root: {
+      root: ({ theme }) => ({
         textTransform: 'none',
         fontWeight: 600,
         borderRadius: '100px',
         minWidth: 80,
-        gap: 4,
-      },
+        gap: theme.spacing(0.5),
+      }),
 
       // ── Font size per size (shared across variants) ──────────────────────────
       sizeSmall: {
@@ -50,15 +50,15 @@ export const buttonTheme: ThemeOptions['components'] = {
 
       // ── Contained: padding (no border, height = py*2 + lineHeight) ───────────
       // sm: 6+24+6 = 36px   md: 10.5+27+10.5 = 48px   lg: 14.5+27+14.5 = 56px
-      containedSizeSmall: { padding: '6px 12px' },
-      containedSizeMedium: { padding: '10.5px 16px' },
-      containedSizeLarge: { padding: '14.5px 20px' },
+      containedSizeSmall: { paddingTop: 6, paddingBottom: 6, paddingLeft: 12, paddingRight: 12 },
+      containedSizeMedium: { paddingTop: 10.5, paddingBottom: 10.5, paddingLeft: 16, paddingRight: 16 },
+      containedSizeLarge: { paddingTop: 14.5, paddingBottom: 14.5, paddingLeft: 20, paddingRight: 20 },
 
       // ── Outlined: padding (1px border each side: py = contained_py - 1) ──────
       // sm: 1+5+24+5+1 = 36px   md: 1+9.5+27+9.5+1 = 48px   lg: 1+13.5+27+13.5+1 = 56px
-      outlinedSizeSmall: { padding: '5px 11px' },
-      outlinedSizeMedium: { padding: '9.5px 15px' },
-      outlinedSizeLarge: { padding: '13.5px 19px' },
+      outlinedSizeSmall: { paddingTop: 5, paddingBottom: 5, paddingLeft: 11, paddingRight: 11 },
+      outlinedSizeMedium: { paddingTop: 9.5, paddingBottom: 9.5, paddingLeft: 15, paddingRight: 15 },
+      outlinedSizeLarge: { paddingTop: 13.5, paddingBottom: 13.5, paddingLeft: 19, paddingRight: 19 },
 
       // ── Contained · primary ──────────────────────────────────────────────────
       // tokens.components.button.solid.*
@@ -200,15 +200,15 @@ export const buttonTheme: ThemeOptions['components'] = {
       // ── Ghost · size padding (px=12px across all sizes) ──────────────────────
       {
         props: { variant: 'ghost', size: 'small' } as const,
-        style: { padding: '6px 12px' },
+        style: { paddingTop: 6, paddingBottom: 6, paddingLeft: 12, paddingRight: 12 },
       },
       {
         props: { variant: 'ghost', size: 'medium' } as const,
-        style: { padding: '10.5px 12px' },
+        style: { paddingTop: 10.5, paddingBottom: 10.5, paddingLeft: 12, paddingRight: 12 },
       },
       {
         props: { variant: 'ghost', size: 'large' } as const,
-        style: { padding: '14.5px 12px' },
+        style: { paddingTop: 14.5, paddingBottom: 14.5, paddingLeft: 12, paddingRight: 12 },
       },
     ],
   },
