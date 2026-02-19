@@ -18,6 +18,7 @@ export const designSystemNav: DesignSystemNavGroup[] = [
       { label: 'Link', href: '/design-system/link' },
       { label: 'Pagination', href: '/design-system/pagination' },
       { label: 'Radio', href: '/design-system/radio' },
+      { label: 'Segmented Control', href: '/design-system/segmented-control' },
       { label: 'Switch', href: '/design-system/switch' },
       { label: 'Tabs', href: '/design-system/tabs' },
       { label: 'Tag', href: '/design-system/tag' },
