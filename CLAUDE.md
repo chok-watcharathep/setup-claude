@@ -4,6 +4,8 @@
 
 **Public Website** — Next.js 15.5 (App Router) · React 19 · MUI v7 · TanStack Query · next-intl (th/en) · NextAuth 5.0 · Vitest/Playwright · **pnpm**
 
+**MUI v7 reference docs:** https://llms.mui.com/material-ui/7.1.0/llms.txt — fetch this when you need detailed MUI v7 API, component props, or migration guidance.
+
 ## Dev Commands
 
 ```bash

@@ -3,6 +3,7 @@ import { baseTheme, brandTertiaryScale } from './base.theme'
 import { typographyTheme } from './typography.theme'
 import { alertTheme } from './alert.theme'
 import { buttonTheme } from './button.theme'
+import { chipTheme } from './chip.theme'
 import { cardTheme } from './card.theme'
 import { checkboxTheme } from './checkbox.theme'
 import { containerTheme } from './container.theme'
@@ -48,6 +49,7 @@ const theme = createTheme(baseTheme, {
     },
     ...alertTheme,
     ...buttonTheme,
+    ...chipTheme,
     ...cardTheme,
     ...checkboxTheme,
     ...containerTheme,

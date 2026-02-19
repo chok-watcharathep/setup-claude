@@ -120,6 +120,13 @@ declare module '@mui/material/Button' {
   }
 }
 
+declare module '@mui/material/Chip' {
+  interface ChipPropsSizeOverrides {
+    /** md in Figma: 48px height · 16px border-radius · 16px horizontal padding */
+    large: true
+  }
+}
+
 declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
     displayM: true
