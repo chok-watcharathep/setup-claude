@@ -26,9 +26,9 @@ const ROOT = resolve(__dirname, '..')
 
 // ── 1. Read source files ──────────────────────────────────────────────────────
 
-const primitiveRaw = JSON.parse(readFileSync(resolve(ROOT, 'Mode 1.tokens.json'), 'utf8'))
-const semanticRaw  = JSON.parse(readFileSync(resolve(ROOT, 'Light.tokens.json'), 'utf8'))
-const componentRaw = JSON.parse(readFileSync(resolve(ROOT, 'Component-Light.tokens.json'), 'utf8'))
+const primitiveRaw = JSON.parse(readFileSync(resolve(__dirname, './sources/Mode 1.tokens.json'), 'utf8'))
+const semanticRaw  = JSON.parse(readFileSync(resolve(__dirname, './sources/Light.tokens.json'), 'utf8'))
+const componentRaw = JSON.parse(readFileSync(resolve(__dirname, './sources/Component-Light.tokens.json'), 'utf8'))
 
 // ── 2. Flatten nested token objects into path-keyed maps ──────────────────────
 //
