@@ -12,6 +12,7 @@ export const designSystemNav: DesignSystemNavGroup[] = [
     group: 'Components',
     items: [
       { label: 'Alert', href: '/design-system/alert' },
+      { label: 'Badge', href: '/design-system/badge' },
       { label: 'Button', href: '/design-system/button' },
       { label: 'Checkbox', href: '/design-system/checkbox' },
       { label: 'Chip', href: '/design-system/chip' },

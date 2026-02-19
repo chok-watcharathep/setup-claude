@@ -113,6 +113,21 @@ declare module '@mui/material/styles' {
   }
 }
 
+declare module '@mui/material/Badge' {
+  interface BadgePropsColorOverrides {
+    /** background/base/gray-dark + text/brand/primary-light */
+    black: true
+    /** background/brand/primary-light + text/brand/primary-dark */
+    primaryInvert: true
+    /** background/system/success-dark + text/base/white */
+    green: true
+    /** fill/base/gray-light + text/base/secondary */
+    gray: true
+    /** background/system/error-medium + text/base/white */
+    red: true
+  }
+}
+
 declare module '@mui/material/Button' {
   interface ButtonPropsVariantOverrides {
     /** No background or border. Transparent until hovered. */

@@ -2,6 +2,7 @@ import { createTheme } from '@mui/material/styles'
 import { baseTheme, brandTertiaryScale } from './base.theme'
 import { typographyTheme } from './typography.theme'
 import { alertTheme } from './alert.theme'
+import { badgeTheme } from './badge.theme'
 import { buttonTheme } from './button.theme'
 import { chipTheme } from './chip.theme'
 import { cardTheme } from './card.theme'
@@ -48,6 +49,7 @@ const theme = createTheme(baseTheme, {
       },
     },
     ...alertTheme,
+    ...badgeTheme,
     ...buttonTheme,
     ...chipTheme,
     ...cardTheme,
