@@ -15,6 +15,8 @@ import { paginationTheme } from './pagination.theme'
 import { paperTheme } from './paper.theme'
 import { progressbarTheme } from './progressbar.theme'
 import { radioTheme } from './radio.theme'
+import { menuItemTheme } from './menu-item.theme'
+import { selectTheme } from './select.theme'
 import { switchTheme } from './switch.theme'
 import { tabsTheme } from './tabs.theme'
 import { textFieldTheme } from './text-field.theme'
@@ -62,6 +64,8 @@ const theme = createTheme(baseTheme, {
     ...paperTheme,
     ...progressbarTheme,
     ...radioTheme,
+    ...menuItemTheme,
+    ...selectTheme,
     ...switchTheme,
     ...tabsTheme,
     ...textFieldTheme,
