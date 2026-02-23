@@ -86,7 +86,7 @@ Custom palette keys in `mui.d.ts`: `tertiary` · `brandPrimary` · `brandSeconda
 
 Always via `useTheme()` — never import from `src/theme/` directly.
 
-**Token priority:** Use semantic → component → primitive (in that order).
+**Token priority:** Use component → semantic → primitive (in that order).
 
 ```ts
 const useStyles = () => {
