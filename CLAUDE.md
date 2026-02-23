@@ -92,13 +92,13 @@ Always via `useTheme()` — never import from `src/theme/` directly.
 const useStyles = () => {
   const { palette } = useTheme()
   return {
-    // ✅ Semantic token (preferred)
-    root: { color: palette.tokens.text.base.primary } satisfies SxProps<Theme>,
-
-    // ✅ Component token (when available)
+    // ✅ Component token (most specific, preferred)
     btn: { backgroundColor: palette.tokens.components.button.solid.defaultBackground } satisfies SxProps<Theme>,
 
-    // ✅ Primitive token fallback (when no semantic/component token exists)
+    // ✅ Semantic token (general purpose)
+    root: { color: palette.tokens.text.base.primary } satisfies SxProps<Theme>,
+
+    // ✅ Primitive token fallback (when no component/semantic token exists)
     // TODO: Confirm with designer — no matching token for this specific hover state
     hover: { backgroundColor: palette.gray[300] } satisfies SxProps<Theme>,
   }
