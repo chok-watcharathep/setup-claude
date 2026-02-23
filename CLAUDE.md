@@ -74,7 +74,7 @@ Custom palette keys in `mui.d.ts`: `tertiary` · `brandPrimary` · `brandSeconda
 
 | Tier | Source | Use when |
 |------|--------|----------|
-| 1 — Primitive | `colors.ts` scale constants | Only in `src/theme/*.theme.ts` files |
+| 1 — Primitive | `colors.ts` scale constants | `src/theme/*.theme.ts` files + client code fallback (with comment) |
 | 2 — Semantic | `tokens.text/background/fill/border.*` | General layout & typography |
 | 3 — Component | `tokens.components.button/input/tag.*` | **Only** when Figma defines explicit component-level tokens |
 
@@ -86,15 +86,26 @@ Custom palette keys in `mui.d.ts`: `tertiary` · `brandPrimary` · `brandSeconda
 
 Always via `useTheme()` — never import from `src/theme/` directly.
 
+**Token priority:** Use semantic → component → primitive (in that order).
+
 ```ts
 const useStyles = () => {
-  const { palette: { tokens } } = useTheme()
+  const { palette } = useTheme()
   return {
-    root: { color: tokens.text.base.primary } satisfies SxProps<Theme>,
-    btn:  { backgroundColor: tokens.components.button.solid.defaultBackground } satisfies SxProps<Theme>,
+    // ✅ Semantic token (preferred)
+    root: { color: palette.tokens.text.base.primary } satisfies SxProps<Theme>,
+
+    // ✅ Component token (when available)
+    btn: { backgroundColor: palette.tokens.components.button.solid.defaultBackground } satisfies SxProps<Theme>,
+
+    // ✅ Primitive token fallback (when no semantic/component token exists)
+    // TODO: Confirm with designer — no matching token for this specific hover state
+    hover: { backgroundColor: palette.gray[300] } satisfies SxProps<Theme>,
   }
 }
 ```
+
+**Rule:** Only use primitive tokens (`palette.{primary|secondary|tertiary|error|warning|info|success|accent.*|gray}[50-900]`) when design doesn't match any semantic or component token. Add comment to verify with design team.
 
 ### Theme file rules
 
