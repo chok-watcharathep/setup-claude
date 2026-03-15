@@ -27,7 +27,10 @@
       "mcp__chrome-devtools__click",
       "mcp__chrome-devtools__press_key",
       "mcp__chrome-devtools__hover",
-      "mcp__chrome-devtools__list_pages"
+      "mcp__chrome-devtools__list_pages",
+      "Bash(git add:*)",
+      "Bash(git push:*)",
+      "Bash(wc:*)"
     ]
   }
 }
